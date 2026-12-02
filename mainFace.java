@@ -29,12 +29,18 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
     private Image[] allPics;
     private ArrayList<Image> pics;
     //private Timer timer;
+
+
+
+    int cloneclickcount = 1;
+    int clones = 0;
     
 
     private static final String imageBase = "images/";
     
-    public static void main(String args[]) {
-        Main newPet = new Main();   
+    public static void main(String[] args) {
+		mainFace mf = new mainFace();
+		mf.setImage("cc.jpeg");
     }
 
     private int xClick = -9999;
@@ -44,7 +50,8 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 		this.yClick = event.getY();
 		System.out.println(xClick + " " + yClick);
 		if (xClick < 200 && xClick > 0 && yClick < 200 && yClick > 0){
-			System.out.println("you clicked");
+			clones+=cloneclickcount;
+            System.out.println("Clone Count: " + clones);
 		}
 		repaint();
 	}
@@ -53,6 +60,13 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 	public void mouseEntered (MouseEvent event) {}
 	public void mouseExited (MouseEvent event) {}
     
+
+
+//------------------Main Face---------------------------------------------------------------------
+
+
+
+
     public mainFace() {
         try {
             javax.swing.SwingUtilities.invokeAndWait(new Runnable() {
@@ -71,7 +85,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         String curDir = System.getProperty("user.dir");
         
         base = curDir + "/" + imageBase;
-pics = new ArrayList<Image>();
+        pics = new ArrayList<Image>();
         //timer = new Timer(400, this);
         //timer.setInitialDelay(1000);
 
@@ -83,6 +97,41 @@ pics = new ArrayList<Image>();
     }
     
     public void createGUI() {
+        addMouseListener (this);
+        setMaximumSize(new Dimension(WIDTH, HEIGHT));
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(new Dimension(WIDTH, HEIGHT));
+        Container contentPane = this.getContentPane();
+        contentPane.setLayout(new BorderLayout());
+        contentPane.setBackground(Color.white);
+       
+        
+        imagePanel = new ImagePanel();
+        int width = 200;
+        int height = 200;
+        imagePanel.setPreferredSize(new Dimension(width, height));
+        imagePanel.setMinimumSize(new Dimension(width, height));
+       ///imagePan1l.setBorder(BorderFactory.createLineBorder(Color.black, 2));
+        BorderLayout c = new BorderLayout();
+        //scroll.setSize(new Dimension(width, height/2));
+        //textArea2setPreferredSize(new Dimension(width, height/2));
+        //textArea.setSize(new Dimension(width, height/2));
+        //Font f = new Font(Font.SANS_SERIF,Font.BOLD, 16);
+        //textArea.setFont(f);
+
+        //c.fill = BorderLayout.NORTH;
+        System.out.println("here1");
+        contentPane.add(imagePanel, c.WEST);
+        System.out.println("here2");
+        //setLocationRelativeTo(null);
+        setVisible(true);
+        //toFront();
+        setAlwaysOnTop(true);
+        setAlwaysOnTop(false);
+        
+    }
+
+    /*public void createGUI2() {
         setMaximumSize(new Dimension(WIDTH, HEIGHT));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(new Dimension(WIDTH, HEIGHT));
@@ -95,61 +144,15 @@ pics = new ArrayList<Image>();
         int width = 200;
         int height = 200;
         imagePanel.setPreferredSize(new Dimension(width, height));
-      imagePanel.setMinimumSize(new Dimension(width, height));
-       ///imagePan1l.setBorder(BorderFactory.createLineBorder(Color.black, 2));
-        GridBagConstraints c = new GridBagConstraints();
-        c.fill = GridBagConstraints.HORIZONTAL;
-        c.gridx = 2;
-        c.gridy = 0;
-        contentPane.add(imagePanel,c);
-        
-     
-       //textArea.setEditable(false);
-        //JScrollPane scroll = new JScrollPane(textArea);
-        //scroll.setPreferredSize(new Dimension(width, height/2));
-        //scroll.setSize(new Dimension(width, height/2));
-        //textArea2setPreferredSize(new Dimension(width, height/2));
-        //textArea.setSize(new Dimension(width, height/2));
-        //Font f = new Font(Font.SANS_SERIF,Font.BOLD, 16);
-        //textArea.setFont(f);
-
-        c.fill = GridBagConstraints.HORIZONTAL;
-        c.gridwidth = 2;
-        c.gridx = 0;
-        c.gridy = 2;
-        c.ipady = 20;
-        //contentPane.add(scroll, c);
-    
-        //setLocationRelativeTo(null);
-        setVisible(true);
-        //toFront();
-        setAlwaysOnTop(true);
-        setAlwaysOnTop(false);
-        
-    }
-
-    public void createGUI2() {
-        setMaximumSize(new Dimension(WIDTH, HEIGHT));
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(new Dimension(WIDTH, HEIGHT));
-        Container contentPane = this.getContentPane();
-        contentPane.setLayout(new GridBagLayout());
-        contentPane.setBackground(Color.white);
-       
-        
-        imagePanel = new ImagePanel();
-        int width = 1000;
-        int height = 1000;
-        imagePanel.setPreferredSize(new Dimension(width, height));
         imagePanel.setMinimumSize(new Dimension(width, height));
         imagePanel.setBorder(BorderFactory.createLineBorder(Color.black, 2));
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.HORIZONTAL;
         c.gridx = 1;
-        c.gridy = 1;
+        c.gridy = 0;
         contentPane.add(imagePanel,c);
         
-        /*textArea = new JTextPane();
+        textArea = new JTextPane();
         textArea.setEditable(false);
         JScrollPane scroll = new JScrollPane(textArea);
         scroll.setPreferredSize(new Dimension(width, height/2));
@@ -157,12 +160,11 @@ pics = new ArrayList<Image>();
         textArea.setPreferredSize(new Dimension(width, height/2));
         textArea.setSize(new Dimension(width, height/2));
         Font f = new Font(Font.SANS_SERIF,Font.BOLD, 16);
-        textArea.setFont(f); */
-
+        textArea.setFont(f); 
         c.fill = GridBagConstraints.HORIZONTAL;
         c.gridwidth = 2;
-        c.gridx = 0;
-        c.gridy = 2;
+        c.gridx = 1;
+        c.gridy = 0;
         c.ipady = 20;
         //contentPane.add(scroll, c);
     
@@ -171,7 +173,7 @@ pics = new ArrayList<Image>();
         //toFront();
         setAlwaysOnTop(true);
         setAlwaysOnTop(false);
-    }
+    }*/
     
     private void setBackground() {
         Image backImage = createImage(base+"background.png", "");
@@ -249,7 +251,7 @@ pics = new ArrayList<Image>();
         public void paintComponent(Graphics g) {
             super.paintComponent(g);
             if (pics.size() > 0) {
-                g.drawImage(pics.get(loopslot), -10, -10, this.getWidth(), this.getHeight(),null);
+                g.drawImage(pics.get(loopslot), 0, 0, this.getWidth(), this.getHeight(),null);
             }
         }
 
@@ -274,12 +276,5 @@ pics = new ArrayList<Image>();
         public boolean isBorderOpaque() {
             return true;
         }
-
-        }    }
-
-
-
-           
-        
-
-
+    }
+}
