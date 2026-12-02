@@ -5,13 +5,13 @@ import java.awt.event.*;
 public class Main extends JPanel implements MouseListener {
     private int xClick = -9999;
 	private int yClick = -9999;
-    private int i = -1;
+
     public Main () {
         JFrame myFrame = new JFrame();      
         myFrame.setSize (1080, 720);
         myFrame.add (this);
         myFrame.setVisible (true);
-		
+	
         addMouseListener (this);
     }
 
@@ -22,6 +22,10 @@ public class Main extends JPanel implements MouseListener {
     public void mouseClicked (MouseEvent event) {
 		this.xClick = event.getX();
 		this.yClick = event.getY();
+		System.out.println(xClick + " " + yClick);
+		if (xClick < 200 && xClick > 0 && yClick < 200 && yClick > 0){
+			System.out.println("you clicked");
+		}
 		repaint();
 	}
 	
@@ -38,6 +42,7 @@ public class Main extends JPanel implements MouseListener {
 	}
 
     public static void main(String[] args) {
-        Main m = new Main();
+		mainFace mf = new mainFace();
+		mf.setImage("cc.jpeg");
     }
 }
