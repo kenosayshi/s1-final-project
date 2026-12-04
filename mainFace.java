@@ -10,11 +10,18 @@
 import java.io.File;
 import java.io.FilenameFilter;
 import java.util.ArrayList;
+import java.util.TimerTask;
 import java.awt.*;
+
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.border.Border;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 import java.awt.event.*;
+import java.time.*;
+import java.util.Timer;
 
 
 public class mainFace extends JFrame implements ActionListener, MouseListener{
@@ -34,6 +41,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 
     int cloneclickcount = 1;
     int clones = 0;
+
     
 
     private static final String imageBase = "images/";
@@ -59,6 +67,12 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 	public void mousePressed (MouseEvent event) {}
 	public void mouseEntered (MouseEvent event) {}
 	public void mouseExited (MouseEvent event) {}
+
+        public    Buildings parent = new Buildings("Parent", 10, 1);
+    public    Buildings sheep = new Buildings("Sheep", 100, 5);
+    public    Buildings scientist = new Buildings("Scientist", 1000, 10);
+    public    Buildings hhs = new Buildings("Health and Human Services", 10000, 50);
+    public    Buildings shadowgov = new Buildings("Shadow Government", 100000, 300);
     
 
 
@@ -77,7 +91,9 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         } catch (Exception e) {
             System.err.println("createGUI didn't successfully complete");
         }
-        
+
+        Timer timer = new Timer(); 
+        timer.scheduleAtFixedRate(timerTask, 0, 1000);
         init();
     }
     
@@ -95,6 +111,11 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         //setImage("angel");      
         //setMessage("Hello, and Welcome!");
     }
+
+
+
+
+    //#############################GRAPHICS STUFF###################################
     
     public void createGUI() {
         addMouseListener (this);
@@ -112,7 +133,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         imagePanel.setPreferredSize(new Dimension(width, height));
         imagePanel.setMinimumSize(new Dimension(width, height));
        ///imagePan1l.setBorder(BorderFactory.createLineBorder(Color.black, 2));
-        BorderLayout c = new BorderLayout();
+        GridLayout c = new GridLayout(2, 3, 2, 2);
         //scroll.setSize(new Dimension(width, height/2));
         //textArea2setPreferredSize(new Dimension(width, height/2));
         //textArea.setSize(new Dimension(width, height/2));
@@ -120,15 +141,40 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         //textArea.setFont(f);
 
         //c.fill = BorderLayout.NORTH;
-        System.out.println("here1");
-        contentPane.add(imagePanel, c.WEST);
-        System.out.println("here2");
+
+        JButton cookie = new JButton();
+        try {
+            Image img = ImageIO.read(getClass().getResource("images/cc.jpeg"));
+            cookie.setIcon(new ImageIcon(img));
+        } catch (Exception ex) {
+            System.out.println(ex);
+        }
+        
+
+        JPanel[][] panelHolder = new JPanel[c.getRows()][c.getColumns()];    
+        contentPane.setLayout(c);
+        for(int m = 0; m < c.getRows(); m++) {
+            for(int n = 0; n < c.getColumns(); n++) {
+                panelHolder[m][n] = new JPanel();
+                add(panelHolder[m][n]);
+            }
+        }
+
+        textArea = new JTextPane();
+        textArea.setEditable(false);
+        textArea.setText(Integer.toString(clones));
+        //textArea.setPreferredSize(getMinimumSize());
+        panelHolder[0][0].add(textArea);
+        //panelHolder.add(cookie);
+        panelHolder[1][0].add(cookie);
+        
+
+
         //setLocationRelativeTo(null);
         setVisible(true);
         //toFront();
         setAlwaysOnTop(true);
         setAlwaysOnTop(false);
-        
     }
 
     /*public void createGUI2() {
@@ -176,13 +222,13 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
     }*/
     
     private void setBackground() {
-        Image backImage = createImage(base+"background.png", "");
+        Image backImage = createImage(base, "");
         Border bkgrnd = new CentredBackgroundBorder(backImage);
         ((JComponent) getContentPane()).setBorder(bkgrnd);
     }
     
     protected Image createImage(String path, String description) {
-           return new ImageIcon(path, description).getImage();
+        return new ImageIcon(path, description).getImage();
     }
 
     public void setImage(String name) {
@@ -250,9 +296,8 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 
         public void paintComponent(Graphics g) {
             super.paintComponent(g);
-            if (pics.size() > 0) {
-                g.drawImage(pics.get(loopslot), 0, 0, this.getWidth(), this.getHeight(),null);
-            }
+            g.drawImage(pics.get(loopslot), 0, 0, this.getWidth(), this.getHeight(),null);
+            textArea.setText("Cookie Clicker Clones: " + Integer.toString(clones));
         }
 
     }
@@ -277,4 +322,31 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
             return true;
         }
     }
+
+
+    TimerTask timerTask = new TimerTask() 
+    { 
+        public void run()  { 
+            clones += (parent.getGen() * parent.getNumber());
+            clones += (sheep.getGen()*sheep.getNumber());
+            clones += (scientist.getGen()*scientist.getNumber());
+            clones += (hhs.getGen()*hhs.getNumber());
+            clones += (shadowgov.getGen()*shadowgov.getNumber());
+        } 
+    }; 
+
+    private class BtnModelListener implements ChangeListener {
+        private boolean pressed = false;  // holds the last pressed state of the button
+
+        @Override
+        public void stateChanged(ChangeEvent e) {
+            ButtonModel model = (ButtonModel) e.getSource();
+
+            // if the current state differs from the previous state
+            if (model.isPressed() != pressed) {
+                clones++;
+            }
+        }
+    }
+
 }
