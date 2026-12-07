@@ -5,8 +5,8 @@ import java.util.ArrayList;
 //parent, sheep, scientist, somthing, shadow government
 public class Buildings{
     private String buildname = "";
-    private int buildcost = 0;
-    private int buildgen = 0;
+    public int buildcost = 0;
+    public int buildgen = 0;
     private int number = 0;
     public Buildings(String name, int cost, int gen){
         buildname = name;
@@ -17,6 +17,10 @@ public class Buildings{
     public void purchase(){
         number++;
         buildcost*=1.1;
+    }
+
+    public int getCost(){
+        return buildcost;
     }
 
     public int getNumber(){
