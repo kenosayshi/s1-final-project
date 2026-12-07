@@ -56,11 +56,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
     public void mouseClicked (MouseEvent event) {
 		this.xClick = event.getX();
 		this.yClick = event.getY();
-		System.out.println(xClick + " " + yClick);
-		if (xClick < 200 && xClick > 0 && yClick < 200 && yClick > 0){
-			clones+=cloneclickcount;
-            System.out.println("Clone Count: " + clones);
-		}
+        
 		repaint();
 	}
 	public void mouseReleased (MouseEvent event) {}
@@ -68,11 +64,11 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 	public void mouseEntered (MouseEvent event) {}
 	public void mouseExited (MouseEvent event) {}
 
-        public    Buildings parent = new Buildings("Parent", 10, 1);
-    public    Buildings sheep = new Buildings("Sheep", 100, 5);
-    public    Buildings scientist = new Buildings("Scientist", 1000, 10);
-    public    Buildings hhs = new Buildings("Health and Human Services", 10000, 50);
-    public    Buildings shadowgov = new Buildings("Shadow Government", 100000, 300);
+    public    Buildings parent = new Buildings("Parent", 10, 1);
+    public    Buildings sheep = new Buildings("Sheep", 100, 12);
+    public    Buildings scientist = new Buildings("Scientist", 1000, 100);
+    public    Buildings hhs = new Buildings("Health and Human Services", 10000, 500);
+    public    Buildings shadowgov = new Buildings("Shadow Government", 100000, 8000);
     
 
 
@@ -133,7 +129,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         imagePanel.setPreferredSize(new Dimension(width, height));
         imagePanel.setMinimumSize(new Dimension(width, height));
        ///imagePan1l.setBorder(BorderFactory.createLineBorder(Color.black, 2));
-        GridLayout c = new GridLayout(2, 3, 2, 2);
+        GridLayout c = new GridLayout(2, 4, 2, 2);
         //scroll.setSize(new Dimension(width, height/2));
         //textArea2setPreferredSize(new Dimension(width, height/2));
         //textArea.setSize(new Dimension(width, height/2));
@@ -149,7 +145,12 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         } catch (Exception ex) {
             System.out.println(ex);
         }
-        
+        cookie.addActionListener(e -> {
+            this.clones+=this.cloneclickcount;
+            System.out.println("cookieclicked");
+            System.out.println(clones);
+        });
+                
 
         JPanel[][] panelHolder = new JPanel[c.getRows()][c.getColumns()];    
         contentPane.setLayout(c);
@@ -162,11 +163,75 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 
         textArea = new JTextPane();
         textArea.setEditable(false);
-        textArea.setText(Integer.toString(clones));
+        textArea.setText("Clones: "+Integer.toString(clones));
         //textArea.setPreferredSize(getMinimumSize());
         panelHolder[0][0].add(textArea);
         //panelHolder.add(cookie);
+        JButton b1 = new JButton();
+        JButton b2 = new JButton();
+        JButton b3 = new JButton();
+        JButton b4 = new JButton();
+        JButton b5 = new JButton();
         panelHolder[1][0].add(cookie);
+        panelHolder[0][2].add(b1);
+        b1.setText("Parents" +
+        " Cost: " + Integer.toString(parent.getCost()));
+        panelHolder[1][1].add(b2);
+        b2.setText("Sheep" +
+        " Cost: " + Integer.toString(sheep.getCost()));
+        panelHolder[0][3].add(b3);
+        b3.setText("Scientists" +  
+        " Cost: " + Integer.toString(scientist.getCost()));
+        panelHolder[1][2].add(b4);
+        b4.setText("Health and Human Servicies" +
+        " Cost: " + Integer.toString(hhs.getCost()));
+        panelHolder[1][3].add(b5);
+        b5.setText("Shadow Government" + 
+        " Cost: " + Integer.toString(shadowgov.getCost()));
+
+
+
+
+        b1.addActionListener(e -> {
+            if(clones>=parent.buildcost){
+                clones-=parent.buildcost;
+                parent.purchase();
+                b1.setText("Parent(s): " + Integer.toString(parent.getNumber()) + 
+                " Cost: " + Integer.toString(parent.getCost()));
+            }
+        });
+        b2.addActionListener(e -> {
+            if(clones>=sheep.buildcost){
+                clones-=sheep.buildcost;
+                sheep.purchase();
+                b2.setText("Sheep: " + Integer.toString(sheep.getNumber()) +
+                " Cost: " + Integer.toString(sheep.getCost()));
+            }
+        });
+        b3.addActionListener(e -> {
+            if(clones>=scientist.buildcost){
+                clones-=scientist.buildcost;
+                scientist.purchase();
+                b3.setText("Scientist(s): " + Integer.toString(scientist.getNumber()) + 
+                " Cost: " + Integer.toString(scientist.getCost()));
+            }
+        });
+        b4.addActionListener(e -> {
+            if(clones>=hhs.buildcost){
+                clones-=hhs.buildcost;
+                hhs.purchase();
+                b4.setText("Health and Human Services: " + Integer.toString(hhs.getNumber()) + 
+                " Cost: " + Integer.toString(hhs.getCost()));
+            }
+        });
+        b5.addActionListener(e -> {
+            if(clones>=shadowgov.buildcost){
+                clones-=shadowgov.buildcost;
+                shadowgov.purchase();
+                b5.setText("Shadow Government(s): " + Integer.toString(shadowgov.getNumber()) + 
+                " Cost: " + Integer.toString(shadowgov.getCost()));
+            }
+        });
         
 
 
@@ -221,6 +286,16 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         setAlwaysOnTop(false);
     }*/
     
+    private String normalizenum(int i){
+        if(i<1000)
+            return Integer.toString(i)
+        if(i<1000000)
+            return Integer.toString(i/1000)+"K";
+        if(i<1000000000)
+            return Integer.toString(i/1000000)+"M";
+    }
+   
+
     private void setBackground() {
         Image backImage = createImage(base, "");
         Border bkgrnd = new CentredBackgroundBorder(backImage);
@@ -244,7 +319,6 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
             if (loopslot >= pics.size()) {
                 loopslot = 0;
             }
-
             imagePanel.repaint();
 
             if (loopslot == pics.size()) {
@@ -274,6 +348,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         }
         //System.err.println(pics.size());
     }
+
 
     /*
     public int showChoiceDialog(String question, String firstOption, String secondOption) {
@@ -332,6 +407,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
             clones += (scientist.getGen()*scientist.getNumber());
             clones += (hhs.getGen()*hhs.getNumber());
             clones += (shadowgov.getGen()*shadowgov.getNumber());
+            textArea.setText("Clones: "+Integer.toString(clones));
         } 
     }; 
 
