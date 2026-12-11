@@ -43,7 +43,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 
 
     BigInteger cloneclickcount = BigInteger.valueOf(100);
-    BigInteger clones = new BigInteger("10000000000");
+    BigInteger clones = new BigInteger("0");
     public BigInteger cps = BigInteger.ZERO;
 
     
