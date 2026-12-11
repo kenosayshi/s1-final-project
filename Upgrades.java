@@ -1,12 +1,14 @@
+import java.math.BigInteger;
+
 public class Upgrades {
     Buildings b = null;
     int d;
-    int cost;
+    BigInteger cost;
     String name;
     boolean isbought;
     boolean build = true;
     
-    public Upgrades(Buildings b, int mult, int cost, String name, boolean isbought){
+    public Upgrades(Buildings b, int mult, BigInteger cost, String name, boolean isbought){
         this.d = mult;
         this.cost = cost;
         this.b = b;
@@ -14,14 +16,15 @@ public class Upgrades {
         this.isbought = isbought;
     }//building constructor
 
-    public Upgrades(int add, int cost, String name, boolean isbought){
+    public Upgrades(int add, BigInteger cost, String name, boolean isbought){
         this.name = name;
         this.d = add;
-        this.cost = cost;this.isbought = isbought;
+        this.cost = cost;
+        this.isbought = isbought;
         build = false;
     } //clicker upgrades
 
-    public int getCost(){
+    public BigInteger getCost(){
         return this.cost;
     }
 

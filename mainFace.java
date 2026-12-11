@@ -9,6 +9,7 @@
 
 import java.io.File;
 import java.io.FilenameFilter;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.TimerTask;
 import java.awt.*;
@@ -22,6 +23,7 @@ import javax.swing.event.ChangeListener;
 import java.awt.event.*;
 import java.time.*;
 import java.util.Timer;
+
 
 
 public class mainFace extends JFrame implements ActionListener, MouseListener{
@@ -40,8 +42,8 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 
 
 
-    int cloneclickcount = 1;
-    int clones = 0;
+    BigInteger cloneclickcount = new BigInteger("10");
+    BigInteger clones = BigInteger.valueOf(1000);
     public int cps = 0;
 
     
@@ -149,7 +151,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
             System.out.println(ex);
         }
         cookie.addActionListener(e -> {
-            this.clones+=this.cloneclickcount;
+            clones.add(cloneclickcount);
             System.out.println("cookieclicked");
             System.out.println(clones);
         });
@@ -185,72 +187,72 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         upgrades.setText(upgm.cheapest().getName() + ": " + upgm.cheapest().getCost());
         panelHolder[0][2].add(b1);
         b1.setText("Parents" +
-        " Cost: " + normalizenum(parent.getCost()));
+        " Cost: " + normalizeint(parent.getCost()));
         panelHolder[0][3].add(b2);
         b2.setText("Sheep" +
-        " Cost: " + normalizenum(sheep.getCost()));
+        " Cost: " + normalizeint(sheep.getCost()));
         panelHolder[1][1].add(b3);
         b3.setText("Scientists" +  
-        " Cost: " + normalizenum(scientist.getCost()));
+        " Cost: " + normalizeint(scientist.getCost()));
         panelHolder[1][2].add(b4);
         b4.setText("Health and Human Servicies" +
-        " Cost: " + normalizenum(hhs.getCost()));
+        " Cost: " + normalizeint(hhs.getCost()));
         panelHolder[1][3].add(b5);
         b5.setText("Shadow Government" + 
-        " Cost: " + normalizenum(shadowgov.getCost()));
+        " Cost: " + normalizeint(shadowgov.getCost()));
 
 
 
         upgrades.addActionListener(e -> {
-            if (clones >= upgm.cheapest().getCost()){
-                clones -= upgm.cheapest().getCost();
+            if (clones.compareTo(upgm.cheapest().getCost())<=0){
+                clones.subtract(upgm.cheapest().getCost());
                 if (upgm.cheapest().build){
                     upgm.cheapest().purchase();
                 }
                 else {
-                    cloneclickcount+= upgm.cheapest().purchase();
+                    cloneclickcount.add(BigInteger.valueOf(upgm.cheapest().purchase()));
                 }
                 upgrades.setText(upgm.cheapest().getName() + ": " + normalizenum(upgm.cheapest().getCost()));
             }
         });
         b1.addActionListener(e -> {
-            if(clones>=parent.buildcost){
-                clones-=parent.buildcost;
+            if(clones.compareTo(BigInteger.valueOf(parent.buildcost))<=0){
+                clones.subtract(BigInteger.valueOf(parent.buildcost));
                 parent.purchase();
-                b1.setText("Parent(s): " + normalizenum(parent.getNumber()) + 
-                " Cost: " + normalizenum(parent.getCost()));
+                b1.setText("Parent(s): " + normalizeint(parent.getNumber()) + 
+                " Cost: " + normalizeint(parent.getCost()));
             }
         });
         b2.addActionListener(e -> {
-            if(clones>=sheep.buildcost){
-                clones-=sheep.buildcost;
+            if(clones.compareTo(BigInteger.valueOf(sheep.buildcost))<=0){
+                clones.subtract(BigInteger.valueOf(sheep.buildcost));
                 sheep.purchase();
-                b2.setText("Sheep: " + normalizenum(sheep.getNumber()) +
-                " Cost: " + normalizenum(sheep.getCost()));
+                b2.setText("Sheep: " + normalizeint(sheep.getNumber()) +
+                " Cost: " + normalizeint(sheep.getCost()));
             }
         });
         b3.addActionListener(e -> {
-            if(clones>=scientist.buildcost){
-                clones-=scientist.buildcost;
+            if(clones.compareTo(BigInteger.valueOf(scientist.buildcost))<=0){
+                clones.subtract(BigInteger.valueOf(scientist.buildcost));
                 scientist.purchase();
-                b3.setText("Scientist(s): " + normalizenum(scientist.getNumber()) + 
-                " Cost: " + normalizenum(scientist.getCost()));
+                b3.setText("Scientist(s): " + normalizeint(scientist.getNumber()) + 
+                " Cost: " + normalizeint(scientist.getCost()));
             }
         });
         b4.addActionListener(e -> {
-            if(clones>=hhs.buildcost){
-                clones-=hhs.buildcost;
+            if(clones.compareTo(BigInteger.valueOf(hhs.buildcost))<=0){
+                clones.subtract(BigInteger.valueOf(hhs.buildcost));
                 hhs.purchase();
-                b4.setText("Health and Human Services: " + normalizenum(hhs.getNumber()) + 
-                " Cost: " + normalizenum(hhs.getCost()));
+                b4.setText("Health and Human Services: " + normalizeint(hhs.getNumber()) + 
+                " Cost: " + normalizeint(hhs.getCost()));
             }
         });
         b5.addActionListener(e -> {
-            if(clones>=shadowgov.buildcost){
-                clones-=shadowgov.buildcost;
+            if(clones.compareTo(BigInteger.valueOf(shadowgov.buildcost))<=0){
+                clones.subtract(BigInteger.valueOf(shadowgov.buildcost));
                 shadowgov.purchase();
-                b5.setText("Shadow Government(s): " + normalizenum(shadowgov.getNumber()) + 
-                " Cost: " + normalizenum(shadowgov.getCost()));
+                b5.setText("Shadow Government(s): " + normalizeint(shadowgov.getNumber()) + 
+                " Cost: " + normalizeint(shadowgov.getCost()));
             }
         });
         
@@ -307,7 +309,25 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         setAlwaysOnTop(false);
     }*/
     
-    private String normalizenum(int i){
+    private String normalizenum(BigInteger i){
+        if(i.compareTo(BigInteger.valueOf(100))<0){
+            return i.toString();
+        }
+        if(i.compareTo(BigInteger.valueOf(100000))<0){
+            if(i.toString().substring(0,i.toString().length()-3).substring(i.toString().length()-1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-4)+"K";
+            return i.toString().substring(0,i.toString().length()-4)+"."+i.toString().substring(0,i.toString().length()-3).substring(i.toString().length()-1)+"K";
+        }
+        if(i.compareTo(BigInteger.valueOf(100000000))<0){
+            if(i.toString().substring(0,i.toString().length()-6).substring(i.toString().length()-1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-7)+"M";
+            return i.toString().substring(0,i.toString().length()-7)+"."+i.toString().substring(0,i.toString().length()-6).substring(i.toString().length()-1)+"M";
+        }
+        System.out.println("ERR: Int too big to normalize");
+        return "integer out of bounds";
+    }
+
+    private String normalizeint(int i){
         if(i<1000){
             return Integer.toString(i);
         }
@@ -402,7 +422,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
         public void paintComponent(Graphics g) {
             super.paintComponent(g);
             g.drawImage(pics.get(loopslot), 0, 0, this.getWidth(), this.getHeight(),null);
-            textArea.setText("Cookie Clicker Clones: " + Integer.toString(clones));
+            textArea.setText("Cookie Clicker Clones: " + normalizenum(clones));
         }
 
     }
@@ -440,8 +460,8 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
             cps = (parent.getGen() * parent.getNumber()) + (sheep.getGen()*sheep.getNumber()) + 
             (scientist.getGen()*scientist.getNumber()) + (hhs.getGen()*hhs.getNumber()) + 
             (shadowgov.getGen()*shadowgov.getNumber());
-            clones+=cps;
-            textArea.setText("Clones: "+normalizenum(clones) + "\nClones per Second: " + normalizenum(cps));
+            clones.add(BigInteger.valueOf(cps));
+            textArea.setText("Clones: "+normalizenum(clones) + "\nClones per Second: " + normalizeint(cps));
             //ta.setText("Clones per Second: " + normalizenum(cps));
             //cps = 0; 
         } 
@@ -456,19 +476,19 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 
             // if the current state differs from the previous state
             if (model.isPressed() != pressed) {
-                clones++;
+                clones.add(cloneclickcount);
             }
         }
     }
 
 
     public class UpgradesManager {
-        Upgrades u0 = new Upgrades(1, 5, "Clone Clone", false);
-        Upgrades u1 = new Upgrades(parent, 2, 30, "Optimized Offspring", false);
-        Upgrades u2 = new Upgrades(sheep,2,300,"Mary had 2 little lambs", false);
-        Upgrades u3 = new Upgrades(scientist, 2,5000,"Doctor Science", false);
-        Upgrades u4 = new Upgrades(hhs, 2,30000, "another worm in that brain", false);
-        Upgrades u5 = new Upgrades(shadowgov, 2, 300000, "drain the swamp", false);
+        Upgrades u0 = new Upgrades(1, BigInteger.valueOf(5), "Clone Clone", false);
+        Upgrades u1 = new Upgrades(parent, 2, BigInteger.valueOf(30), "Optimized Offspring", false);
+        Upgrades u2 = new Upgrades(sheep,2,BigInteger.valueOf(300),"Mary had 2 little lambs", false);
+        Upgrades u3 = new Upgrades(scientist, 2,BigInteger.valueOf(5000),"Doctor Science", false);
+        Upgrades u4 = new Upgrades(hhs, 2,BigInteger.valueOf(30000), "another worm in that brain", false);
+        Upgrades u5 = new Upgrades(shadowgov, 2, BigInteger.valueOf(300000), "drain the swamp", false);
 
         public UpgradesManager(){
         
