@@ -42,9 +42,9 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 
 
 
-    BigInteger cloneclickcount = BigInteger.ONE;
-    BigInteger clones = BigInteger.valueOf(0);
-    public int cps = 0;
+    BigInteger cloneclickcount = BigInteger.valueOf(100);
+    BigInteger clones = new BigInteger("10000000000");
+    public BigInteger cps = BigInteger.ZERO;
 
     
 
@@ -68,11 +68,11 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 	public void mouseEntered (MouseEvent event) {}
 	public void mouseExited (MouseEvent event) {}
 
-    public    Buildings parent = new Buildings("Parent", 10, 1);
-    public    Buildings sheep = new Buildings("Sheep", 100, 12);
-    public    Buildings scientist = new Buildings("Scientist", 1000, 100);
-    public    Buildings hhs = new Buildings("Health and Human Services", 10000, 500);
-    public    Buildings shadowgov = new Buildings("Shadow Government", 100000, 20000);
+    public    Buildings parent = new Buildings("Parent", 10, BigInteger.ONE);
+    public    Buildings sheep = new Buildings("Sheep", 100, BigInteger.valueOf(12));
+    public    Buildings scientist = new Buildings("Scientist", 1000, BigInteger.valueOf(100));
+    public    Buildings hhs = new Buildings("Health and Human Services", 10000, BigInteger.valueOf(500));
+    public    Buildings shadowgov = new Buildings("Shadow Government", 100000, BigInteger.valueOf(20000));
     UpgradesManager upgm = new UpgradesManager();
     
 
@@ -218,7 +218,7 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 
         upgrades.addActionListener(e -> {
             System.out.println("hi");
-            if (clones.compareTo(upgm.cheapest().getCost())<=0){
+            if (clones.compareTo(upgm.cheapest().getCost())>=0){
 
                 clones = clones.subtract(upgm.cheapest().getCost());
                 if (upgm.cheapest().build){
@@ -233,40 +233,42 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
 
         System.out.println("here7");
         b1.addActionListener(e -> {
-            if(clones.compareTo(BigInteger.valueOf(parent.buildcost))<=0){
-                clones.subtract(BigInteger.valueOf(parent.buildcost));
+            System.out.println("hi2");
+            if(clones.compareTo(BigInteger.valueOf(parent.buildcost))>=0){
+                System.out.println("hi3");
+                clones = clones.subtract(BigInteger.valueOf(parent.buildcost));
                 parent.purchase();
                 b1.setText("Parent(s): " + normalizeint(parent.getNumber()) + 
                 " Cost: " + normalizeint(parent.getCost()));
             }
         });
         b2.addActionListener(e -> {
-            if(clones.compareTo(BigInteger.valueOf(sheep.buildcost))<=0){
-                clones.subtract(BigInteger.valueOf(sheep.buildcost));
+            if(clones.compareTo(BigInteger.valueOf(sheep.buildcost))>=0){
+                clones = clones.subtract(BigInteger.valueOf(sheep.buildcost));
                 sheep.purchase();
                 b2.setText("Sheep: " + normalizeint(sheep.getNumber()) +
                 " Cost: " + normalizeint(sheep.getCost()));
             }
         });
         b3.addActionListener(e -> {
-            if(clones.compareTo(BigInteger.valueOf(scientist.buildcost))<=0){
-                clones.subtract(BigInteger.valueOf(scientist.buildcost));
+            if(clones.compareTo(BigInteger.valueOf(scientist.buildcost))>=0){
+                clones = clones.subtract(BigInteger.valueOf(scientist.buildcost));
                 scientist.purchase();
                 b3.setText("Scientist(s): " + normalizeint(scientist.getNumber()) + 
                 " Cost: " + normalizeint(scientist.getCost()));
             }
         });
         b4.addActionListener(e -> {
-            if(clones.compareTo(BigInteger.valueOf(hhs.buildcost))<=0){
-                clones.subtract(BigInteger.valueOf(hhs.buildcost));
+            if(clones.compareTo(BigInteger.valueOf(hhs.buildcost))>=0){
+                clones = clones.subtract(BigInteger.valueOf(hhs.buildcost));
                 hhs.purchase();
                 b4.setText("Health and Human Services: " + normalizeint(hhs.getNumber()) + 
                 " Cost: " + normalizeint(hhs.getCost()));
             }
         });
         b5.addActionListener(e -> {
-            if(clones.compareTo(BigInteger.valueOf(shadowgov.buildcost))<=0){
-                clones.subtract(BigInteger.valueOf(shadowgov.buildcost));
+            if(clones.compareTo(BigInteger.valueOf(shadowgov.buildcost))>=0){
+                clones = clones.subtract(BigInteger.valueOf(shadowgov.buildcost));
                 shadowgov.purchase();
                 b5.setText("Shadow Government(s): " + normalizeint(shadowgov.getNumber()) + 
                 " Cost: " + normalizeint(shadowgov.getCost()));
@@ -289,15 +291,72 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
             return s;
         }
         if(i.compareTo(BigInteger.valueOf(1000000))<0){
-            if(i.toString().substring(s.length() - 2).substring(0,1).equals("0"))
-                return i.toString().substring(0,i.toString().length()-4)+"K";
-            return i.toString().substring(0,i.toString().length()-4)+"."+i.toString().substring(0,i.toString().length()-3).substring(i.toString().length()-1)+"K";
+            if(i.toString().substring(s.length() - 3).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-3)+"K";
+            return i.toString().substring(0,i.toString().length()-3)+"."+
+            i.toString().substring(i.toString().length()-3).substring(0,1)+"K";
         }
         if(i.compareTo(BigInteger.valueOf(1000000000))<0){
-            if(i.toString().substring(0,i.toString().length()-6).substring(i.toString().length()-1).equals("0"))
-                return i.toString().substring(0,i.toString().length()-7)+"M";
-            return i.toString().substring(0,i.toString().length()-7)+"."+i.toString().substring(0,i.toString().length()-6).substring(i.toString().length()-1)+"M";
+            if(i.toString().substring(s.length() - 6).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-6)+"M";
+            return i.toString().substring(0,i.toString().length()-6)+"."+
+            i.toString().substring(i.toString().length()-6).substring(0,1)+"M";
         }
+        if(i.compareTo(new BigInteger("1000000000000"))<0){
+            if(i.toString().substring(s.length() - 9).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-9)+"B";
+            return i.toString().substring(0,i.toString().length()-9)+"."+
+            i.toString().substring(i.toString().length()-9).substring(0,1)+"B";
+        }
+        if(i.compareTo(new BigInteger("1000000000000000"))<0){
+            if(i.toString().substring(s.length() - 12).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-12)+"T";
+            return i.toString().substring(0,i.toString().length()-12)+"."+
+            i.toString().substring(i.toString().length()-12).substring(0,1)+"T";
+        }
+        if(i.compareTo(new BigInteger("1000000000000000000"))<0){
+            if(i.toString().substring(s.length() - 15).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-15)+"Q";
+            return i.toString().substring(0,i.toString().length()-15)+"."+
+            i.toString().substring(i.toString().length()-15).substring(0,1)+"Q";
+        }
+        if(i.compareTo(new BigInteger("1000000000000000000000"))<0){
+            if(i.toString().substring(s.length() - 18).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-18)+"Qi";
+            return i.toString().substring(0,i.toString().length()-18)+"."+
+            i.toString().substring(i.toString().length()-18).substring(0,1)+"Qi";
+        }
+        if(i.compareTo(new BigInteger("1000000000000000000000000"))<0){
+            if(i.toString().substring(s.length() - 21).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-21)+"Sx";
+            return i.toString().substring(0,i.toString().length()-21)+"."+
+            i.toString().substring(i.toString().length()-21).substring(0,1)+"Sx";
+        }
+        if(i.compareTo(new BigInteger("1000000000000000000000000000"))<0){
+            if(i.toString().substring(s.length() - 24).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-24)+"Sp";
+            return i.toString().substring(0,i.toString().length()-24)+"."+
+            i.toString().substring(i.toString().length()-24).substring(0,1)+"Sp";
+        }
+        if(i.compareTo(new BigInteger("1000000000000000000000000000000"))<0){
+            if(i.toString().substring(s.length() - 27).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-27)+"Oc";
+            return i.toString().substring(0,i.toString().length()-27)+"."+
+            i.toString().substring(i.toString().length()-27).substring(0,1)+"Oc";
+        }
+        if(i.compareTo(new BigInteger("1000000000000000000000000000000000"))<0){
+            if(i.toString().substring(s.length() - 30).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-30)+"N";
+            return i.toString().substring(0,i.toString().length()-30)+"."+
+            i.toString().substring(i.toString().length()-30).substring(0,1)+"N";
+        }
+        if(i.compareTo(new BigInteger("1000000000000000000000000000000000000"))<0){
+            if(i.toString().substring(s.length() - 33).substring(0,1).equals("0"))
+                return i.toString().substring(0,i.toString().length()-33)+"D";
+            return i.toString().substring(0,i.toString().length()-33)+"."+
+            i.toString().substring(i.toString().length()-33).substring(0,1)+"D";
+        }
+
         System.out.println("ERR: Int too big to normalize");
         return "integer out of bounds";
     }
@@ -432,11 +491,13 @@ public class mainFace extends JFrame implements ActionListener, MouseListener{
             //clones += (scientist.getGen()*scientist.getNumber());
             //clones += (hhs.getGen()*hhs.getNumber());
             //clones += (shadowgov.getGen()*shadowgov.getNumber());
-            cps = (parent.getGen() * parent.getNumber()) + (sheep.getGen()*sheep.getNumber()) + 
-            (scientist.getGen()*scientist.getNumber()) + (hhs.getGen()*hhs.getNumber()) + 
-            (shadowgov.getGen()*shadowgov.getNumber());
-            clones = clones.add(BigInteger.valueOf(cps));
-            textArea.setText("Clones: "+normalizenum(clones) + "\nClones per Second: " + normalizeint(cps));
+            cps = ((parent.getGen().multiply(BigInteger.valueOf(parent.getNumber())) ).add(
+                    (sheep.getGen().multiply(BigInteger.valueOf(sheep.getNumber())) ).add(
+                        (scientist.getGen().multiply(BigInteger.valueOf(scientist.getNumber())) ).add(
+                            (hhs.getGen().multiply(BigInteger.valueOf(hhs.getNumber())) ).add(
+                                (shadowgov.getGen().multiply(BigInteger.valueOf(shadowgov.getNumber()))))))));
+            clones = clones.add(cps);
+            textArea.setText("Clones: "+normalizenum(clones) + "\nClones per Second: " + normalizenum(cps));
             //ta.setText("Clones per Second: " + normalizenum(cps));
             //cps = 0; 
         } 

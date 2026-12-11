@@ -38,7 +38,7 @@ public class Upgrades {
                 System.out.println("ERR: Can't buy upgrade without the building");
                 return 0;
             }
-            b.buildgen=b.getGen()*d;
+            b.buildgen=b.buildgen.multiply(BigInteger.valueOf(d));
         }
         isbought=true;
         return d; 
